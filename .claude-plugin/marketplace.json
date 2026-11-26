@@ -33,7 +33,7 @@
       "name": "weekly-status-report",
       "source": "./plugins/weekly-status-report",
       "description": "Pulls a project’s week from Notion, Drive, Slack and your calendar, and drafts a client-ready status report.",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "category": "Productivity"
     },
     {
