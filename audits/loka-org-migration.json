@@ -1,0 +1,118 @@
+{
+  "plugin": "loka-org-migration",
+  "version": "1.0.13",
+  "auditedAt": "2026-11-26",
+  "filesHash": "7f929e18fc4cffd58ab4ab68a969f3832ac1e28acac9bdee610ac94d25e07f53",
+  "configHash": "a16a05a4ae32579a962836dad0c69e6308643e5a58b5e727d240da6b46d43ea9",
+  "tools": {
+    "scanner": "cisco-ai-skill-scanner 2.3.2",
+    "judge": false,
+    "review": null
+  },
+  "audits": [
+    {
+      "id": "scanner",
+      "name": "Cisco skill-scanner",
+      "what": "Malware and risky code",
+      "status": "Pass",
+      "detail": "Malware rules and a code-flow analysis checked every file for hidden instructions, data theft, risky commands and obfuscated code. Nothing serious found.",
+      "findings": [
+        {
+          "severity": "INFO",
+          "rule": "MANIFEST_MISSING_LICENSE",
+          "title": "Skill does not specify a license",
+          "desc": "Skill manifest does not include a 'license' field. Specifying a license helps users understand usage terms.",
+          "file": "skills/loka-org-migration/SKILL.md",
+          "line": null,
+          "analyzer": "static"
+        },
+        {
+          "severity": "MEDIUM",
+          "rule": "YARA_capability_inflation_generic",
+          "title": "SKILL DISCOVERY ABUSE detected by YARA",
+          "desc": "Capability inflation patterns: endorsed by Anthropic",
+          "file": "skills/loka-org-migration/SKILL.md",
+          "line": 4,
+          "analyzer": "static",
+          "dismissed": "The rule looks for claims of Anthropic endorsement. This text is the opposite: a disclaimer saying the toolkit is not endorsed by Anthropic."
+        },
+        {
+          "severity": "MEDIUM",
+          "rule": "YARA_capability_inflation_generic",
+          "title": "SKILL DISCOVERY ABUSE detected by YARA",
+          "desc": "Capability inflation patterns: endorsed by Anthropic",
+          "file": "skills/loka-org-migration/SKILL.md",
+          "line": 96,
+          "analyzer": "static",
+          "dismissed": "The rule looks for claims of Anthropic endorsement. This text is the opposite: a disclaimer saying the toolkit is not endorsed by Anthropic."
+        },
+        {
+          "severity": "MEDIUM",
+          "rule": "YARA_capability_inflation_generic",
+          "title": "SKILL DISCOVERY ABUSE detected by YARA",
+          "desc": "Capability inflation patterns: endorsed by Anthropic",
+          "file": "skills/loka-org-migration/references/guide-steps.md",
+          "line": 4,
+          "analyzer": "static",
+          "dismissed": "The rule looks for claims of Anthropic endorsement. This text is the opposite: a disclaimer saying the toolkit is not endorsed by Anthropic."
+        },
+        {
+          "severity": "MEDIUM",
+          "rule": "YARA_capability_inflation_generic",
+          "title": "SKILL DISCOVERY ABUSE detected by YARA",
+          "desc": "Capability inflation patterns: endorsed by Anthropic",
+          "file": "skills/loka-org-migration/scripts/build_personal_viewer.py",
+          "line": 6,
+          "analyzer": "static",
+          "dismissed": "The rule looks for claims of Anthropic endorsement. This text is the opposite: a disclaimer saying the toolkit is not endorsed by Anthropic."
+        },
+        {
+          "severity": "MEDIUM",
+          "rule": "YARA_capability_inflation_generic",
+          "title": "SKILL DISCOVERY ABUSE detected by YARA",
+          "desc": "Capability inflation patterns: endorsed by Anthropic",
+          "file": "skills/loka-org-migration/scripts/continue_chat.py",
+          "line": 5,
+          "analyzer": "static",
+          "dismissed": "The rule looks for claims of Anthropic endorsement. This text is the opposite: a disclaimer saying the toolkit is not endorsed by Anthropic."
+        },
+        {
+          "severity": "MEDIUM",
+          "rule": "YARA_capability_inflation_generic",
+          "title": "SKILL DISCOVERY ABUSE detected by YARA",
+          "desc": "Capability inflation patterns: endorsed by Anthropic",
+          "file": "skills/loka-org-migration/scripts/project_checklist.py",
+          "line": 6,
+          "analyzer": "static",
+          "dismissed": "The rule looks for claims of Anthropic endorsement. This text is the opposite: a disclaimer saying the toolkit is not endorsed by Anthropic."
+        },
+        {
+          "severity": "MEDIUM",
+          "rule": "YARA_capability_inflation_generic",
+          "title": "SKILL DISCOVERY ABUSE detected by YARA",
+          "desc": "Capability inflation patterns: endorsed by Anthropic",
+          "file": "skills/loka-org-migration/scripts/project_checklist.py",
+          "line": 66,
+          "analyzer": "static",
+          "dismissed": "The rule looks for claims of Anthropic endorsement. This text is the opposite: a disclaimer saying the toolkit is not endorsed by Anthropic."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Loka data check",
+      "what": "Where your data goes",
+      "status": "Pass",
+      "detail": "Names no outside address to send data to: it works with your own files and connectors. Links to www.loka.com. Holds no secrets.",
+      "findings": []
+    },
+    {
+      "id": "review",
+      "name": "Loka review",
+      "what": "Instructions and judgment",
+      "status": "Skip",
+      "detail": "Not run yet. Claude will read every file against Loka’s review rubric.",
+      "findings": []
+    }
+  ]
+}
