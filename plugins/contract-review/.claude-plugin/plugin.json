@@ -1,0 +1,10 @@
+{
+  "name": "contract-review",
+  "description": "Compares a vendor contract with your playbook and flags the clauses that need a lawyer’s eye.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/contract-review"
+}
