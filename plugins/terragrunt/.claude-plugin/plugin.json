@@ -1,0 +1,10 @@
+{
+  "name": "terragrunt",
+  "description": "Sets up an AWS multi-account Terragrunt layout with AWS Organizations, remote state, cross-account roles and a plan-and-apply pipeline.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/terragrunt"
+}

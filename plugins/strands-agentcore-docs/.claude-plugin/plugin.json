@@ -1,0 +1,10 @@
+{
+  "name": "strands-agentcore-docs",
+  "description": "Answers Strands Agents and Amazon Bedrock AgentCore questions from the live official docs instead of memory, before writing any code.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/strands-agentcore-docs"
+}

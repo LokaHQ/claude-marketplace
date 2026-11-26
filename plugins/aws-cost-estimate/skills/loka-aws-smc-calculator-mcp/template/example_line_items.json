@@ -1,0 +1,42 @@
+{
+  "client_name": "Example Client",
+  "project_name": "Example GenAI MVP",
+  "currency": "USD",
+  "months": 12,
+  "export_date": "MM/DD/YYYY",
+  "line_items": [
+    {
+      "name": "Amazon Simple Storage Service (S3)",
+      "group": "Knowledge Base",
+      "region": "US West (Oregon)",
+      "description": "Document corpus",
+      "config_summary": "S3 Standard storage (N GB per month), PUT/COPY/POST/LIST requests (N), GET and all other requests (N), DT Inbound: Internet (N TB), DT Outbound: Internet (N GB)",
+      "upfront": 0.0,
+      "monthly": 0.0,
+      "assumptions": [],
+      "pricing_basis": "AmazonS3 — storage GB-mo + request tiers + data-transfer; see service_pricing_recipes.md"
+    },
+    {
+      "name": "Amazon RDS for PostgreSQL",
+      "group": "Application Backend",
+      "region": "US West (Oregon)",
+      "description": "Primary database",
+      "config_summary": "Instance Type (db.<class>), Deployment Option (Multi-AZ), Storage amount (N GB, gp3), Additional backup storage (N GB), Pricing Model (OnDemand), 100 %Utilized/Month",
+      "upfront": 0.0,
+      "monthly": 0.0,
+      "assumptions": ["Instance class not specified in SOW — assumed db.m5.xlarge [ASSUMED-DEFAULT]"],
+      "pricing_basis": "AmazonRDS — instance rate x 730h (Multi-AZ in rate) + storage GB-mo + additional-backup GB-mo"
+    },
+    {
+      "name": "Amazon Bedrock",
+      "group": "Agent",
+      "region": "US West (Oregon)",
+      "description": "LLM inference",
+      "config_summary": "Inference type (On Demand), Average requests per minute (N), Hours per day at this rate (N), Average input tokens per request (N), Average output tokens per request (N)",
+      "upfront": 0.0,
+      "monthly": 0.0,
+      "assumptions": ["Model not named in SOW — assumed Claude Sonnet class at $3 / $15 per 1M tokens [ASSUMED-DEFAULT]"],
+      "pricing_basis": "AmazonBedrock — (req/min x 60 x hrs/day x 30 days) x tokens; cost = Min*price_in + Mout*price_out"
+    }
+  ]
+}

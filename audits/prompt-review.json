@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "auditedAt": "2026-11-26",
   "filesHash": "5649810b5aff768ac3528a31bfd9b1ddd8a79c70c4e9b71c60c3bc9795ab8167",
-  "configHash": "a16a05a4ae32579a962836dad0c69e6308643e5a58b5e727d240da6b46d43ea9",
+  "configHash": "7d606c262919aac42832d104742a6c7810773ed5b32e5dec5676b62e87660ae6",
   "tools": {
     "scanner": "cisco-ai-skill-scanner 2.3.2",
     "judge": false,

@@ -1,0 +1,10 @@
+{
+  "name": "aws-cost-estimate",
+  "description": "Reads a statement of work, prices each AWS service with the AWS Pricing MCP server, and gives you an editable spreadsheet and a formatted estimate.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/aws-cost-estimate"
+}

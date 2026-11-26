@@ -12,8 +12,8 @@ Loka's devops team expects them to look and behave.
 
 Use it for three jobs:
 
-- `bootstrap`: create a new CDK TypeScript repo by cloning the Loka template
-  and shaping it for one of two patterns — `poc` or `scaled` (see below)
+- `bootstrap`: create a new CDK TypeScript repo from the Loka template layout
+  and shape it for one of two patterns — `poc` or `scaled` (see below)
 - `retrofit`: audit and upgrade an existing CDK TypeScript repo so it matches
   the template's tooling, CI, testing, and project conventions
 - `feature work`: write or review CDK constructs, stacks, and pipelines inside
@@ -36,7 +36,8 @@ is no automated migration from `poc` to `scaled` — when in doubt, default to
 
 Two sources of truth:
 
-- The [aws-cdk-claude-code-template](https://github.com/LokaHQ/aws-cdk-claude-code-template) defines
+- Loka's `aws-cdk-claude-code-template`, described file by file in
+  [`references/template-blueprint.md`](references/template-blueprint.md), defines
   Loka's preferred repo shape, tooling, CI gates, and conventions.
 - AWS CDK docs remain the source of truth for construct APIs, props, feature
   flags, and CLI semantics.
@@ -78,8 +79,8 @@ before acting; full detail in `references/critical-warnings.md`.
 2. For `bootstrap`, decide pattern: `poc` or `scaled` (see "Bootstrap path"
    below). Load only the references that matter for the task (file index
    in "Resources" at the bottom).
-3. If scaffolding is requested, clone the Loka template (SSH first, HTTPS
-   fallback — see Step 2 below) and reshape according to the chosen pattern.
+3. If scaffolding is requested, start from the template (see Step 2 below)
+   and reshape according to the chosen pattern.
 4. If writing or modifying infrastructure code, fetch the specific AWS CDK
    module/class docs before coding.
 
@@ -87,8 +88,8 @@ before acting; full detail in `references/critical-warnings.md`.
 
 | Task                       | Command                                                                  | Reference                                          |
 | -------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------- |
-| Bootstrap a `poc` repo     | clone `aws-cdk-claude-code-template`, `yarn install`, replace `FIXME`                | `references/template-blueprint.md`                 |
-| Bootstrap a `scaled` repo  | clone template, reshape into multi-folder tree, add typed config         | `references/scaled-blueprint.md`                   |
+| Bootstrap a `poc` repo     | start from the template layout, `yarn install`, replace `FIXME`                      | `references/template-blueprint.md`                 |
+| Bootstrap a `scaled` repo  | start from template, reshape into multi-folder tree, add typed config    | `references/scaled-blueprint.md`                   |
 | Bootstrap an AWS env       | `cdk bootstrap aws://$ACCOUNT/$REGION`                                   | `references/critical-warnings.md`                  |
 | Synth                      | `yarn synth` (template) or `npx cdk synth --strict`                      | `references/compliance-and-drift.md`               |
 | Diff before deploy         | `yarn diff` then read `[-]` and "requires replacement" markers           | `references/critical-warnings.md`                  |
@@ -176,15 +177,24 @@ upfront. Don't proceed with placeholders for `Project`, `Team`, or
 1. Read the blueprint for the chosen pattern:
    - `poc` → `references/template-blueprint.md` + `references/patterns.md`
    - `scaled` → `references/scaled-blueprint.md` + `references/patterns.md`
-2. Clone the Loka template — **try SSH first, fall back to HTTPS** if
-   SSH auth fails. Always shallow-clone from the remote:
+2. Start the repo. The template repository is private to Loka, so most
+   people won't be able to clone it. If the user has their own copy of the
+   template (or access to Loka's), shallow-clone that. Otherwise create a
+   fresh app and build the template's layout yourself from the blueprint:
 
    ```bash
-   git clone --depth 1 git@github.com:LokaHQ/aws-cdk-claude-code-template.git <target-dir> \
-     || git clone --depth 1 https://github.com/LokaHQ/aws-cdk-claude-code-template.git <target-dir>
+   mkdir <target-dir> && cd <target-dir>
+   npx cdk init app --language typescript
    ```
 
-3. Remove the template's `.git` directory and initialize a fresh repo.
+   Then rewrite the generated files so they match every file in the
+   blueprint (`package.json` scripts, `tsconfig.json`, `cdk.json`,
+   `.oxfmtrc.json`, CI workflow, `src/main.ts`, `src/stack.ts`, the
+   `data-stack.ts` stub, the pipeline stack and the snapshot test), with
+   `FIXME` placeholders where project values go. Fetch the CDK docs for
+   anything the blueprint doesn't spell out; don't guess.
+3. If you cloned, remove the template's `.git` directory and initialize a
+   fresh repo.
 4. Install dependencies with `yarn install`.
 
 #### Step 3a: `poc` bootstrap
@@ -418,7 +428,7 @@ Before considering a change done:
 ## Resources
 
 - `references/template-blueprint.md` — `poc` pattern: file-by-file map of
-  the Loka aws-cdk-claude-code-template repo as it ships
+  Loka's aws-cdk-claude-code-template as it ships
 - `references/scaled-blueprint.md` — `scaled` pattern: multi-folder tree,
   typed config, CDK Pipelines + Stage, DNS-in-global with lookup, BioMetrics
   worked example

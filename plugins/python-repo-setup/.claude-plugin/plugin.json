@@ -1,0 +1,10 @@
+{
+  "name": "python-repo-setup",
+  "description": "Sets up a new Python repo with uv, ruff, mypy and pre-commit, then adds FastAPI, Postgres with Alembic, real database tests or a data engineering layout.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/python-repo-setup"
+}

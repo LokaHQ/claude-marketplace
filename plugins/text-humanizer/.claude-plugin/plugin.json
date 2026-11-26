@@ -1,0 +1,10 @@
+{
+  "name": "text-humanizer",
+  "description": "Rewrites AI-drafted text so it reads like a person wrote it, without adding or dropping any facts.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/text-humanizer"
+}

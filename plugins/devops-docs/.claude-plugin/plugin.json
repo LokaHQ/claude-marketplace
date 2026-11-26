@@ -1,0 +1,10 @@
+{
+  "name": "devops-docs",
+  "description": "Reads your Terraform, CDK and CI code and writes an infrastructure handover doc and a runbook, flagging where existing docs have drifted.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/devops-docs"
+}

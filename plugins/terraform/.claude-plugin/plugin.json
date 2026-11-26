@@ -1,0 +1,10 @@
+{
+  "name": "terraform",
+  "description": "Scaffolds and runs AWS Terraform and OpenTofu projects safely: modules, remote state, OIDC deploy roles, tagging and CI, with care before every apply.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/terraform"
+}

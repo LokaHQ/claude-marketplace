@@ -1,0 +1,10 @@
+{
+  "name": "aws-boto3",
+  "description": "Writes boto3 code checked against the official AWS docs, with pagination, retries and error handling done right.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/aws-boto3"
+}

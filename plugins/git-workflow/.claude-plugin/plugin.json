@@ -1,0 +1,10 @@
+{
+  "name": "git-workflow",
+  "description": "Checks your changes for bugs before you commit, writes Conventional Commits, opens pull requests, sorts review comments and resolves merge conflicts.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Loka",
+    "url": "https://www.loka.com/"
+  },
+  "homepage": "https://lokahq.github.io/loka-marketplace/items/git-workflow"
+}
