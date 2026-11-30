@@ -1,5 +1,6 @@
 ---
 name: review-against-rubric
+argument-hint: <file, folder or link> [rubric name or path]
 description: Reviews a document, transcript or piece of marketing against a rubric, one finding per criterion, each with a score, a word-for-word quote from the source and a rationale, then writes findings.json and a report. Use it whenever someone asks to review, score, audit, QA, grade or check something against a rubric, checklist, scorecard, guideline, brand guide, call guidelines, policy or regulation, such as "score these call transcripts", "does this email follow our brand guide", "check this SOP for gaps" or "review this SOW before it goes out", even if they don't say "rubric". For writing a rubric use rubric-authoring; for comparing with human scores use calibrate-rubric.
 ---
 
@@ -14,7 +15,7 @@ The review recommends. A person decides what to do with it, and until the rubric
 In this order:
 1. A path the person gives.
 2. A rubric in their project, such as `rubrics/*.yaml`.
-3. One that ships with this plugin, in `${CLAUDE_PLUGIN_ROOT}/references/rubrics/`: `call-quality-5-section`, `brand-voice`, `proposal-sow` or `regulatory-gap`. These are templates. Say so when you use one, and suggest the person make it their own with the rubric-authoring skill.
+3. One that ships with this plugin, in `${CLAUDE_PLUGIN_ROOT}/references/rubrics/`: `call-quality-5-section`, `brand-voice`, `proposal-sow` or `regulatory-gap`. These are templates. Ask before using one, and suggest the person make it their own with the rubric-authoring skill.
 
 If there's no rubric and the person has a policy, guide or checklist instead, offer to turn it into one first (rubric-authoring). Don't review against criteria you made up on the spot.
 
@@ -73,4 +74,8 @@ Use the review-outputs skill to write `report.md` in the run folder, or the form
 
 ## Many files
 
-For a folder of inputs, run steps 3 to 5 once per file, each in its own run folder under `reviews/<batch>/`, then write the batch outputs with review-outputs. Above about 50 files in one go, suggest running it as a scheduled job or with the Agent SDK instead of one chat session.
+For a folder of inputs:
+- Before starting, say how many files there are and which rubric you'll use, and wait for the go-ahead. If the files may hold personal data, such as call transcripts, ask whether they're redacted.
+- Run steps 3 to 5 once per file, each in its own run folder under `reviews/<batch>/`, where `<batch>` is the folder's name.
+- If the files belong to people or groups, such as agents or campaigns, set each findings file's `group` from the file name or folder.
+- Then write the spreadsheet, with a tab per group, and the batch summary with review-outputs. Above about 50 files in one go, suggest running it as a scheduled job or with the Agent SDK instead of one chat session.

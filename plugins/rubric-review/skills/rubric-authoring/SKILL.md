@@ -1,5 +1,6 @@
 ---
 name: rubric-authoring
+argument-hint: <policy, guide or checklist>
 description: Turns a policy, style or brand guide, call guidelines, checklist, regulation or SOP into a rubric file that Claude and people can score against the same way, with criterion IDs, weights, a scale, severities and pass and fail examples. Use it when someone asks to write, draft, build, convert, tighten or version a rubric, scorecard, QA form or checklist, or says "turn our guidelines into something we can score against", even if they don't say "rubric".
 ---
 

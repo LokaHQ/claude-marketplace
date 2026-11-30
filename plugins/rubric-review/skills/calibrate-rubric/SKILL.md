@@ -1,5 +1,6 @@
 ---
 name: calibrate-rubric
+argument-hint: <human scores CSV> <samples folder> [rubric]
 description: Compares Claude's rubric scores with scores people gave the same samples, reports agreement per criterion (exact, within one point, Cohen's kappa and which way Claude leans), and proposes rewording for the criteria where they disagree. Use it when someone asks whether rubric scores can be trusted, wants to calibrate, validate, benchmark or tune a rubric against human audits, QA scores or ground truth, or asks why Claude's scores differ from their team's.
 ---
 
