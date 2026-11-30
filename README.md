@@ -24,6 +24,7 @@ In Claude or Cowork: **Customize › Plugins › Add marketplace**, then paste `
 | `aws-boto3` | Writes boto3 code checked against the official AWS docs, with pagination, retries and error handling done right. |
 | `strands-agentcore-docs` | Answers Strands Agents and Amazon Bedrock AgentCore questions from the live official docs instead of memory, before writing any code. |
 | `devops-docs` | Reads your Terraform, CDK and CI code and writes an infrastructure handover doc and a runbook, flagging where existing docs have drifted. |
+| `rubric-review` | Reviews a document, call transcript or piece of copy against a rubric you can swap, and returns a score per criterion with the quote it rests on. Includes four rubric templates and a way to check scores against your own audits. |
 | `aws-cost-estimate` | Reads a statement of work, prices each AWS service with the AWS Pricing MCP server, and gives you an editable spreadsheet and a formatted estimate. |
 
 This repository is generated. Changes made here are overwritten by the next release.

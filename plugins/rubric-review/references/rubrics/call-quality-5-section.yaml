@@ -1,0 +1,111 @@
+# A starting point for contact-centre call reviews. Replace the criteria with your own call guidelines, keep the IDs
+# stable once people use them, and calibrate before you trust the scores (see references/calibration.md).
+id: call-quality-5-section
+name: Call quality, five sections
+version: 1.0.0
+description: Scores a contact-centre call transcript across opening, demeanour, resolution, transfers and wrap-up.
+applies_to: Speech-to-text transcripts of inbound or outbound service calls, with speaker labels. Redact account numbers and personal details first.
+scale:
+  min: 0
+  max: 2
+  labels:
+    0: Not met
+    1: Partly met
+    2: Met
+sections:
+  - id: OPEN
+    name: Opening and verification
+    criteria:
+      - id: OPEN-1
+        criterion: The agent greets the caller and gives their name and the organization's name in the first turn.
+        weight: 1
+        severity: minor
+        evidence: absence
+        pass: "Thanks for calling, this is Sam at the help desk. How can I help?"
+        fail: "Yeah, what do you need?"
+      - id: OPEN-2
+        criterion: The agent verifies the caller's identity with the required checks before discussing or changing the account.
+        weight: 3
+        severity: critical
+        evidence: absence
+        pass: "Before we go on, can you confirm your date of birth and the postcode on the account?"
+        fail: The agent reads out the account balance before asking any verification question.
+        na_when: The call never touches an account, such as a general product question.
+      - id: OPEN-3
+        criterion: The agent gives every disclosure the organization requires at the start of the call, such as call recording.
+        weight: 2
+        severity: critical
+        evidence: absence
+        na_when: The organization requires no disclosure for this call type.
+  - id: TONE
+    name: Voice, demeanour and attentiveness
+    criteria:
+      - id: TONE-1
+        criterion: The agent stays courteous and calm, including when the caller is frustrated.
+        weight: 2
+        severity: major
+        fail: "Like I already told you, there's nothing I can do."
+      - id: TONE-2
+        criterion: The agent acknowledges the caller's problem in their own words before moving to a solution.
+        weight: 1
+        severity: minor
+        pass: "So the card was declined twice at checkout today, and you need it working before Friday."
+      - id: TONE-3
+        criterion: The agent lets the caller finish and doesn't ask for information the caller already gave.
+        weight: 1
+        severity: minor
+  - id: SOLVE
+    name: Knowledge, resolution and holds
+    criteria:
+      - id: SOLVE-1
+        criterion: The information the agent gives is accurate and specific to the caller's situation.
+        weight: 3
+        severity: major
+      - id: SOLVE-2
+        criterion: The agent resolves the issue on the call, or states clearly why it can't be resolved yet.
+        weight: 3
+        severity: major
+      - id: SOLVE-3
+        criterion: Before a hold the agent asks permission and says why; after it, they thank the caller.
+        weight: 1
+        severity: minor
+        evidence: absence
+        na_when: There is no hold on the call.
+  - id: HANDOFF
+    name: Transfer, follow-up and escalation
+    criteria:
+      - id: HANDOFF-1
+        criterion: A transfer is announced to the caller, and the agent passes on the context so the caller doesn't repeat themselves.
+        weight: 2
+        severity: major
+        na_when: The call isn't transferred.
+      - id: HANDOFF-2
+        criterion: When the agent promises follow-up, they say who will act, how and by when.
+        weight: 2
+        severity: major
+        pass: "I've raised it with the billing team. You'll get an email from them by Thursday."
+        fail: "Someone will get back to you."
+        na_when: No follow-up is promised.
+      - id: HANDOFF-3
+        criterion: The agent escalates when the organization's escalation triggers occur, such as a complaint, a vulnerable caller or a request outside their authority.
+        weight: 2
+        severity: critical
+        na_when: No escalation trigger occurs.
+  - id: CLOSE
+    name: Wrap-up and record
+    criteria:
+      - id: CLOSE-1
+        criterion: The agent summarises what was done and what happens next.
+        weight: 2
+        severity: major
+        evidence: absence
+      - id: CLOSE-2
+        criterion: The agent asks whether there's anything else and closes politely.
+        weight: 1
+        severity: minor
+        evidence: absence
+      - id: CLOSE-3
+        criterion: The case notes, when provided with the transcript, match what happened on the call.
+        weight: 2
+        severity: major
+        na_when: No case notes are provided.

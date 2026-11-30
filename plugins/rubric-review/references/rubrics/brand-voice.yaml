@@ -1,0 +1,84 @@
+# A template for checking marketing copy against a brand guide. Fill in your own words, banned terms and claims
+# rules where it says so, keep one version of this file per guide version, and calibrate (see references/calibration.md).
+id: brand-voice
+name: Brand voice
+version: 1.0.0
+description: Checks marketing copy against a brand's tone, words, claims and structure rules.
+applies_to: Emails, landing pages, social posts, ads and product copy.
+scale:
+  min: 0
+  max: 2
+  labels:
+    0: Not met
+    1: Partly met
+    2: Met
+sections:
+  - id: TONE
+    name: Tone of voice
+    criteria:
+      - id: TONE-1
+        criterion: Speaks to the reader directly as "you", warm and plain, without slang or corporate distance.
+        weight: 2
+        severity: major
+        pass: "You'll find three new recipes inside."
+        fail: "Customers are advised that new recipes are now available."
+      - id: TONE-2
+        criterion: Sounds confident without hype. No stacked superlatives, exclamation marks only where the guide allows them.
+        weight: 1
+        severity: minor
+        fail: "The most amazing, unbelievable deal ever!!!"
+      - id: TONE-3
+        criterion: Matches the tone the guide sets for this channel and audience.
+        weight: 1
+        severity: minor
+  - id: WORDS
+    name: Approved and banned language
+    criteria:
+      - id: WORDS-1
+        criterion: Uses none of the brand's banned words or phrases. (List them in this criterion's fail example, or in the guide this rubric points to.)
+        weight: 2
+        severity: major
+      - id: WORDS-2
+        criterion: Names products, features and the brand exactly as the guide spells and capitalises them.
+        weight: 2
+        severity: major
+      - id: WORDS-3
+        criterion: Uses inclusive language and no idioms the guide rules out for international audiences.
+        weight: 1
+        severity: minor
+  - id: CLAIMS
+    name: Claims and compliance
+    criteria:
+      - id: CLAIMS-1
+        criterion: Every factual or comparative claim, such as a number, a "best" or a health or environmental benefit, is one the guide lists as approved, or comes with its required qualifier.
+        weight: 3
+        severity: critical
+        fail: "Clinically proven to boost immunity."
+      - id: CLAIMS-2
+        criterion: Prices, offers and deadlines carry the terms the guide requires, such as an end date or "while stocks last".
+        weight: 2
+        severity: critical
+        na_when: The piece has no price, offer or deadline.
+      - id: CLAIMS-3
+        criterion: Includes every required legal line for this channel, such as an unsubscribe line in an email.
+        weight: 2
+        severity: critical
+        evidence: absence
+  - id: SHAPE
+    name: Structure and call to action
+    criteria:
+      - id: SHAPE-1
+        criterion: Opens with the one thing the reader gets, within the first two sentences.
+        weight: 1
+        severity: minor
+      - id: SHAPE-2
+        criterion: Has one clear call to action, worded as the guide prefers.
+        weight: 2
+        severity: major
+        evidence: absence
+        fail: Three different buttons, "Learn more", "Shop now" and "Sign up", competing in one email.
+      - id: SHAPE-3
+        criterion: Stays within the guide's length for this channel, such as a subject line under 50 characters.
+        weight: 1
+        severity: minor
+        na_when: The guide sets no length for this channel.

@@ -1,0 +1,43 @@
+{
+  "title": "findings.json",
+  "description": "The result of one review: one finding per rubric criterion, each with quoted evidence. scripts/check_findings.py checks a file against this schema, the rubric and source.txt.",
+  "type": "object",
+  "required": ["rubric", "rubric_version", "source", "subject", "findings"],
+  "properties": {
+    "rubric": { "type": "string", "description": "Path to the rubric YAML, relative to this file or absolute, or the name of a rubric that ships with the plugin, such as brand-voice." },
+    "rubric_version": { "type": "string", "description": "The rubric's version at review time." },
+    "source": { "type": "string", "description": "Path to source.txt, the exact text that was reviewed, relative to this file." },
+    "subject": { "type": "string", "description": "What was reviewed, such as the file name or call ID." },
+    "group": { "type": "string", "description": "Optional: who or what the subject belongs to, such as an agent ID or a campaign. Batch outputs group by it." },
+    "reviewed_at": { "type": "string", "description": "ISO date of the review." },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rubric_id", "status", "score", "rationale"],
+        "properties": {
+          "rubric_id": { "type": "string", "description": "A criterion ID from the rubric." },
+          "status": { "enum": ["met", "partly_met", "not_met", "na"] },
+          "score": { "type": ["number", "null"], "description": "Within the rubric's scale. null only when status is na." },
+          "quote": {
+            "description": "Verbatim text from source.txt. A list when several passages matter. null only for na, or for a not_met or partly_met criterion whose evidence rule is absence.",
+            "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }, { "type": "null" }]
+          },
+          "location": { "type": "string", "description": "Where the quote is: page, paragraph, timestamp or speaker turn." },
+          "rationale": { "type": "string", "description": "Why this score, in one to three sentences, tied to the criterion's wording." },
+          "severity": { "enum": ["critical", "major", "minor"], "description": "Copied from the criterion." },
+          "fix": { "type": "string", "description": "Optional: what would make it pass." }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "Filled in after the findings pass the check.",
+      "properties": {
+        "weighted_score": { "type": "number", "description": "Weighted points earned over weighted points possible, 0 to 1, leaving out na criteria." },
+        "critical_misses": { "type": "array", "items": { "type": "string" } },
+        "calibrated": { "type": "boolean", "description": "True only if this rubric version has passed calibration against human audits." }
+      }
+    }
+  }
+}

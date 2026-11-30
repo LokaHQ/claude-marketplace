@@ -79,6 +79,13 @@
       "category": "Engineering"
     },
     {
+      "name": "rubric-review",
+      "source": "./plugins/rubric-review",
+      "description": "Reviews a document, call transcript or piece of copy against a rubric you can swap, and returns a score per criterion with the quote it rests on. Includes four rubric templates and a way to check scores against your own audits.",
+      "version": "1.0.0",
+      "category": "Quality & compliance"
+    },
+    {
       "name": "aws-cost-estimate",
       "source": "./plugins/aws-cost-estimate",
       "description": "Reads a statement of work, prices each AWS service with the AWS Pricing MCP server, and gives you an editable spreadsheet and a formatted estimate.",

@@ -1,0 +1,140 @@
+{
+  "rubric": "brand-voice",
+  "rubric_version": "1.0.0",
+  "source": "source.txt",
+  "subject": "spring-offer-email",
+  "reviewed_at": "2026-11-30",
+  "findings": [
+    {
+      "rubric_id": "TONE-1",
+      "status": "partly_met",
+      "score": 1,
+      "quote": [
+        "You'll love the three new flavours",
+        "Customers are advised that the new Brightline Spring Bowls are now available in all stores."
+      ],
+      "location": "Paragraphs 1 and 2",
+      "rationale": "The second paragraph speaks to the reader as \"you\", but the opening line uses the distant, third-person phrasing the rubric's fail example describes.",
+      "severity": "major",
+      "fix": "Open with \"Our new Spring Bowls are in stores now.\""
+    },
+    {
+      "rubric_id": "TONE-2",
+      "status": "not_met",
+      "score": 0,
+      "quote": "The most amazing spring deal EVER on Brightline breakfast bowls!!!",
+      "location": "Subject line",
+      "rationale": "Stacked superlatives, capitals and three exclamation marks are the hype the criterion rules out.",
+      "severity": "minor",
+      "fix": "\"Three new breakfast bowls, 30% off online\""
+    },
+    {
+      "rubric_id": "TONE-3",
+      "status": "na",
+      "score": null,
+      "quote": null,
+      "location": "",
+      "rationale": "This template sets no tone per channel. Add the brand's email tone to the criterion to score it.",
+      "severity": "minor"
+    },
+    {
+      "rubric_id": "WORDS-1",
+      "status": "na",
+      "score": null,
+      "quote": null,
+      "location": "",
+      "rationale": "This template has no banned-word list yet. Add the brand's list to the criterion to score it.",
+      "severity": "major"
+    },
+    {
+      "rubric_id": "WORDS-2",
+      "status": "partly_met",
+      "score": 1,
+      "quote": [
+        "Brightline Spring Bowls",
+        "Brightline breakfast bowls"
+      ],
+      "location": "Paragraph 1 and subject line",
+      "rationale": "The product is named two ways, one capitalised and one not. Pick the guide's spelling and use it everywhere.",
+      "severity": "major",
+      "fix": "Use \"Brightline Spring Bowls\" in the subject line too, if that is the guide's name."
+    },
+    {
+      "rubric_id": "WORDS-3",
+      "status": "met",
+      "score": 2,
+      "quote": "You'll love the three new flavours: berry oat, apple cinnamon and mango coconut.",
+      "location": "Paragraph 2",
+      "rationale": "Plain words with no idioms or exclusive phrasing that would trip up an international reader.",
+      "severity": "minor"
+    },
+    {
+      "rubric_id": "CLAIMS-1",
+      "status": "not_met",
+      "score": 0,
+      "quote": "Each bowl is clinically proven to boost immunity and keeps you full until lunch.",
+      "location": "Paragraph 2",
+      "rationale": "A health claim that matches the rubric's fail example word for word, with no qualifier or approved source. \"Keeps you full until lunch\" is a second unqualified claim.",
+      "severity": "critical",
+      "fix": "Remove the immunity claim unless legal has approved it, and qualify or drop \"keeps you full until lunch\"."
+    },
+    {
+      "rubric_id": "CLAIMS-2",
+      "status": "partly_met",
+      "score": 1,
+      "quote": "For a limited time, get 30% off every bowl when you order online.",
+      "location": "Paragraph 3",
+      "rationale": "The offer says \"for a limited time\" but gives no end date or terms.",
+      "severity": "critical",
+      "fix": "Add the end date and a link to the offer terms."
+    },
+    {
+      "rubric_id": "CLAIMS-3",
+      "status": "not_met",
+      "score": 0,
+      "quote": null,
+      "location": "Whole email",
+      "rationale": "There is no unsubscribe line or postal address anywhere in the email, after the sign-off or elsewhere.",
+      "severity": "critical",
+      "fix": "Add the standard email footer with the unsubscribe link."
+    },
+    {
+      "rubric_id": "SHAPE-1",
+      "status": "partly_met",
+      "score": 1,
+      "quote": "Customers are advised that the new Brightline Spring Bowls are now available in all stores.",
+      "location": "Paragraph 1",
+      "rationale": "The opening says what's new, but the reader's reason to act, 30% off, waits until the third paragraph.",
+      "severity": "minor",
+      "fix": "Lead with the offer: \"Our three new Spring Bowls are 30% off online this week.\""
+    },
+    {
+      "rubric_id": "SHAPE-2",
+      "status": "not_met",
+      "score": 0,
+      "quote": "[Shop now] [Learn more] [Sign up for recipes]",
+      "location": "After paragraph 3",
+      "rationale": "Three calls to action compete, which is the rubric's fail example.",
+      "severity": "major",
+      "fix": "Keep \"Shop now\" and move the recipe sign-up to a later email."
+    },
+    {
+      "rubric_id": "SHAPE-3",
+      "status": "not_met",
+      "score": 0,
+      "quote": "The most amazing spring deal EVER on Brightline breakfast bowls!!!",
+      "location": "Subject line",
+      "rationale": "The subject line is 66 characters, over the 50 the criterion gives for email subjects.",
+      "severity": "minor"
+    }
+  ],
+  "summary": {
+    "weighted_score": 0.265,
+    "critical_misses": [
+      "CLAIMS-1",
+      "CLAIMS-2",
+      "CLAIMS-3"
+    ],
+    "calibrated": false
+  }
+}

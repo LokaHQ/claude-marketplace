@@ -1,0 +1,77 @@
+# A template for an inspection-readiness gap check, shown here for a GMP procedure. Completeness ("is it there?") and
+# compliance ("is it right?") are separate sections. Swap the requirements and their citations for the regulations
+# that apply to you, have your quality lead sign the rubric off, and calibrate before relying on it.
+# The citations point to public regulations by section. Check them against the current text before use.
+id: regulatory-gap
+name: Regulatory gap check
+version: 1.0.0
+description: Checks a controlled document, such as an SOP or batch record, for completeness and against cited regulation sections, with a severity per gap.
+applies_to: Standard operating procedures, batch or test records, and quality documents in a regulated manufacturing setting. Anonymise personal data first.
+scale:
+  min: 0
+  max: 1
+  labels:
+    0: Gap
+    1: No gap
+sections:
+  - id: COMPLETE
+    name: Completeness
+    criteria:
+      - id: COMPLETE-1
+        criterion: Has a title, document number, version, effective date and the approval signatures the document type requires.
+        weight: 2
+        severity: major
+        evidence: absence
+        cites: 21 CFR 211.100(a)
+      - id: COMPLETE-2
+        criterion: States its purpose, its scope and the roles responsible for each step.
+        weight: 1
+        severity: minor
+        evidence: absence
+      - id: COMPLETE-3
+        criterion: Lists or links every form, record and referenced procedure it relies on, and each one is identified by number and version.
+        weight: 1
+        severity: major
+        evidence: absence
+      - id: COMPLETE-4
+        criterion: Is within its review period. No expired dates, superseded versions or overdue periodic reviews.
+        weight: 2
+        severity: major
+  - id: COMPLY
+    name: Compliance with cited requirements
+    criteria:
+      - id: COMPLY-1
+        criterion: Requires that deviations from the written procedure are recorded and justified.
+        weight: 3
+        severity: critical
+        evidence: absence
+        cites: 21 CFR 211.100(b)
+      - id: COMPLY-2
+        criterion: Requires that records are made at the time each step is performed, by the person who performed it.
+        weight: 2
+        severity: major
+        evidence: absence
+        cites: 21 CFR 211.100(b), 21 CFR 211.188
+      - id: COMPLY-3
+        criterion: Requires a second-person check or verification for the critical steps it names.
+        weight: 2
+        severity: major
+        evidence: absence
+        cites: 21 CFR 211.101(c)-(d)
+      - id: COMPLY-4
+        criterion: Where records are electronic, it requires controls for access, audit trails and electronic signatures.
+        weight: 2
+        severity: major
+        cites: 21 CFR Part 11
+        na_when: The procedure uses paper records only.
+      - id: COMPLY-5
+        criterion: Requires that the people performing it are trained on this version before they perform it, and that training is recorded.
+        weight: 2
+        severity: major
+        evidence: absence
+        cites: 21 CFR 211.25
+      - id: COMPLY-6
+        criterion: Says nothing that contradicts a cited requirement, such as allowing a step to be skipped or a record to be completed later.
+        weight: 3
+        severity: critical
+        fail: "If the operator is unavailable, the batch record may be signed at the end of the shift."

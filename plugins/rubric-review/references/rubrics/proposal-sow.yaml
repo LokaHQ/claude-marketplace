@@ -1,0 +1,89 @@
+# Checks a proposal or statement of work for consistency before it goes to a client or a funding body. Add your own
+# firm's rules (rates, required sections, approval wording) as new criteria in the sections below.
+id: proposal-sow
+name: Proposal and SOW consistency
+version: 1.0.0
+description: Checks that a proposal or statement of work hangs together, with scope, approach, tasks, staffing and cost telling the same story.
+applies_to: Proposals, statements of work and funding requests, with their cost sheet if there is one.
+scale:
+  min: 0
+  max: 2
+  labels:
+    0: Not met
+    1: Partly met
+    2: Met
+sections:
+  - id: SCOPE
+    name: Scope and outcomes
+    criteria:
+      - id: SCOPE-1
+        criterion: States the client's problem and the measurable outcome the work aims for.
+        weight: 2
+        severity: major
+        evidence: absence
+      - id: SCOPE-2
+        criterion: Lists what is in scope and what is explicitly out of scope.
+        weight: 2
+        severity: major
+        evidence: absence
+      - id: SCOPE-3
+        criterion: Every deliverable has acceptance criteria someone could check.
+        weight: 2
+        severity: major
+        fail: "Deliverable: a working prototype."
+  - id: APPROACH
+    name: Approach and architecture
+    criteria:
+      - id: APPROACH-1
+        criterion: The architecture or approach covers every in-scope item, and adds nothing that's out of scope.
+        weight: 2
+        severity: major
+      - id: APPROACH-2
+        criterion: Names the client's responsibilities and dependencies, such as data access, environments and reviewers.
+        weight: 2
+        severity: major
+        evidence: absence
+      - id: APPROACH-3
+        criterion: States the main risks and assumptions, each with a mitigation or an owner.
+        weight: 1
+        severity: minor
+        evidence: absence
+  - id: PLAN
+    name: Tasks and timeline
+    criteria:
+      - id: PLAN-1
+        criterion: Every deliverable maps to at least one task or phase, and every task serves a deliverable.
+        weight: 2
+        severity: major
+      - id: PLAN-2
+        criterion: Durations, milestones and dates agree wherever they appear in the document.
+        weight: 2
+        severity: critical
+  - id: COST
+    name: Staffing and cost
+    criteria:
+      - id: COST-1
+        criterion: Roles and hours in the staffing plan add up to the effort the tasks imply.
+        weight: 2
+        severity: major
+      - id: COST-2
+        criterion: Every total matches its line items, and every figure is the same wherever it's repeated, including the cost sheet.
+        weight: 3
+        severity: critical
+      - id: COST-3
+        criterion: Payment terms, expenses and any third-party or cloud costs are stated, with who pays them.
+        weight: 1
+        severity: major
+        evidence: absence
+  - id: FORM
+    name: Completeness and form
+    criteria:
+      - id: FORM-1
+        criterion: No placeholders, template text, comments or another client's details are left in.
+        weight: 3
+        severity: critical
+        fail: "[CLIENT NAME] will provide access to TBD."
+      - id: FORM-2
+        criterion: Names the same client, project and parties consistently throughout.
+        weight: 2
+        severity: major
